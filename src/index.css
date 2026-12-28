@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    background: #000011;
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #fff;
+    user-select: none;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background: rgba(10, 15, 30, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(100, 150, 255, 0.15);
+  }
+
+  .glass-panel-strong {
+    background: rgba(10, 15, 30, 0.92);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(100, 150, 255, 0.15);
+  }
+
+  .btn-control {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid rgba(100, 150, 255, 0.3);
+    background: rgba(30, 50, 80, 0.5);
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    font-size: 1.1rem;
+  }
+
+  .btn-control:hover {
+    border-color: rgba(100, 180, 255, 0.6);
+    background: rgba(40, 70, 120, 0.7);
+    transform: scale(1.05);
+  }
+
+  .btn-control.active {
+    border-color: #4da6ff;
+    background: rgba(50, 100, 180, 0.5);
+    box-shadow: 0 0 12px rgba(77, 166, 255, 0.3);
+  }
+
+  .info-slide-in {
+    animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  .info-slide-out {
+    animation: slideOut 0.3s ease-in forwards;
+  }
+
+  @keyframes slideIn {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideOut {
+    from {
+      transform: translateX(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+  }
+
+  @media (max-width: 768px) {
+    @keyframes slideIn {
+      from {
+        transform: translateY(300px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(300px);
+        opacity: 0;
+      }
+    }
+  }
+
+  /* Custom range slider */
+  input[type="range"].speed-slider {
+    -webkit-appearance: none;
+    width: 120px;
+    height: 4px;
+    background: rgba(100, 150, 255, 0.2);
+    border-radius: 2px;
+    outline: none;
+  }
+
+  input[type="range"].speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #4da6ff;
+    cursor: pointer;
+    box-shadow: 0 0 8px rgba(77, 166, 255, 0.4);
+  }
+
+  input[type="range"].speed-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #4da6ff;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 8px rgba(77, 166, 255, 0.4);
+  }
+}
